@@ -99,7 +99,7 @@ Kubeflow 실습을 위한 프로젝트 기본 환경 실습을 진행합니다. 
     - 기본 설정
         - 노드 풀 이름: `pool-ingress`
         - 노드 풀 설명(선택): 빈칸
-    - Image: `Ubuntu 20.04`
+    - Image: `ubuntu-2404-kube-v1.35.4`
     - Instance 타입: `m2a.large`
     - Volume: SSD `50GB`
     - 노드 수: `1`
@@ -118,7 +118,7 @@ Kubeflow 실습을 위한 프로젝트 기본 환경 실습을 진행합니다. 
     - 기본 설정
         - 노드 풀 이름: `pool-worker`
         - 노드 풀 설명(선택): 빈칸
-    - Image: `Ubuntu 20.04`
+    - Image: `ubuntu-2404-kube-v1.35.4`
     - Instance 타입: `m2a.xlarge`
     - Volume: SSD `100GB`
     - 노드 수: `6`
