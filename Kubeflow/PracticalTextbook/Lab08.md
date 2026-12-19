@@ -5,49 +5,28 @@
 1. Notebooks 탭 > `cpu-notebook`의 `CONNECT` 버튼 클릭
 2. 좌측 상단의 `+` 클릭
 3. Other 중 `Terminal` 클릭
-4. `simple_pipeline.ipynb` 파일 다운
+4. `simple_pipeline_v2.ipynb` 파일 다운
     - 터미널에 아래 명령어 입력
-    #### **lab9-1-4**
+    #### **lab8-1-4**
     ```bash
-    wget https://github.com/kakaocloud-edu/tutorial/raw/main/Kubeflow/src/ipynb/simple_pipeline_v2.ipynb
+    wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-handson-cpu/Kubeflow/src/ipynb/simple_pipeline_v2.ipynb
     ```
-    - `simple_pipeline.ipynb` 파일 생성 확인
-5. 필요한 라이브러리 import 
-    - `simple_pipeline.ipynb` 파일 더블 클릭
-    - 1번 스크립트 클릭 후 `RUN` 클릭
-6. 주소창에 있는 대시보드 접속한 로드밸런서의 Public IP 복사
-7. Kubeflow Pipelines에 접속하기 위한 환경 변수 설정
-    - **Note**: ''(따옴표) 안에 값을 넣어주세요
-    - 아래 환경 변수들에 값들을 넣어주세요.
-        - KUBEFLOW_HOST : https://대시보드 접속한 로드밸런서의 Public IP/
-        - KUBEFLOW_USERNAME : 대시보드 접속 아이디(이메일) 입력
-        - KUBEFLOW_PASSWORD : 대시보드 접속 비밀번호 입력
-    - 2번 스크립트 클릭 후 `RUN` 클릭
-8. 컴포넌트 정의 (덧셈 함수를 정의 후 Kubeflow 컴포넌트로 변환)
-    - **Note**: ADD 컴포넌트를 정의하는 블록
-    -  `3-1`번 스크립트 클릭 후 `RUN` 클릭
-9. 컴포넌트 정의 (곱셈 함수를 정의 후 Kubeflow 컴포넌트로 변환)
-    - **Note**: Multifly 컴포넌트를 정의하는 블록
-    - `3-2`번 스크립트 클릭 후 `RUN` 클릭
-10. 두 개의 컴포넌트를 이용하여 파이프라인을 정의
-    - **Note**: 두 컴포넌트를 이용해 파이프라인을 정의하는 블록
-    - `4`번 확인 후 `RUN` 클릭
-11. 파이프라인을 정의한 후 이를 컴파일 하여 YAML 파일로 저장
-    - **Note**: 파이프라인을 정의한 후 컴파일하여 yaml 파일로 저장하는 블록
-    - `5`번 확인 후 `RUN` 클릭
-    - 생성된 `math_pipeline_latest.yaml` 확인
-12. 생성된 math_pipeline_latest.yaml 파일 내용 확인하기 
-    - 생성된 math_pipeline_latest.yaml 더블 클릭
+    - `simple_pipeline_v2.ipynb` 파일 생성 확인
+5. `simple_pipeline_v2.ipynb`를 열고 **0번** 셀을 실행해 KFP 2.x 버전을 확인합니다.
+6. **1번** 셀에서 덧셈(`add_op`)과 곱셈(`multiply_op`) 컴포넌트를 정의합니다.
+7. **2번** 셀에서 두 컴포넌트를 연결하는 파이프라인을 정의합니다.
+8. **3번** 셀을 실행해 `math_pipeline_latest.yaml`을 생성하고 더블 클릭해 내용을 확인합니다.
 
 ## 2. SDK를 통한 파이프라인 실행
-1. SDK를 통해 파이프라인을 실행
-    - **Note**: SDK를 통해 파이프라인을 실행하는 블록
-    - `6`번 확인 후 `RUN` 클릭 
-    - 파이프라인이 생성되고 실행됨을 확인 
+
+1. **4번** 셀을 실행하고 입력창에 순서대로 접속 정보를 입력합니다.
+    - 주소는 대시보드 주소에서 `https://호스트`까지만 입력합니다. 뒤의 경로와 쿼리는 제외합니다.
+    - 표시된 서버와 본인 네임스페이스를 확인합니다. 인증서는 기본값인 Enter로 검증합니다. 강사가 확인한 자체 서명 인증서를 쓰는 실습 서버에서만 `SELF`를 입력합니다.
+    - 본인의 Kubeflow 이메일과 비밀번호를 입력합니다. 비밀번호는 마스킹되며 코드에 적지 않습니다.
 2. `Experiments(KFP)` 탭 > 생성된 `Simple Math Test` experiment 확인
-3. Runs 탭 > 생성된 `math_pipeline_run` 클릭
-4. `Add` 컴포넌트 클릭 후 내용 확인 
-5. `Multiply` 컴포넌트 클릭 후 내용 확인
+3. `Runs` 탭에서 `run-a10-b20-c5`를 선택하고 상태가 `Succeeded`인지 확인합니다. 이름이 같으면 셀에 표시된 Run ID로 구분합니다.
+4. 덧셈(`add-op`)의 출력이 `30`인지 확인합니다.
+5. 곱셈(`multiply-op`)의 출력이 `150`인지 확인합니다. 계산식은 `(10 + 20) × 5`입니다.
 
 ## 3. Kubeflow 대시보드 UI를 통한 파이프라인 실행
 
@@ -62,18 +41,15 @@
 4. `+ Create run` 클릭
 5. This run will be associated with the following experiment > `Choose` 클릭
     - Experiment 부분 `Choose` 클릭
-6. Experiment 업로드
+6. Experiment 선택
     - SDK를 통해 만들어진 `Simple Math Test` 선택
     - `Use this experiment` 클릭
-7. 파라미터 설정
-    - Run parameters
-        - a : `4`
-        - b : `5`
-        - c : `6` 
+7. Experiment 선택 후 Run parameters를 입력합니다. 선택을 바꾸면 값이 초기화될 수 있습니다.
+    - a : `4`
+    - b : `5`
+    - c : `6`
     - `Start` 클릭
-8. `Experiments(KFP)` 탭 > `Simple Math Test` 클릭
-9. 실행되었던 Run 항목들 확인
-    - Run의 이름, 상태, Duration, 버전 확인
+8. `Experiments(KFP)` 탭 > `Simple Math Test`에서 새 Run을 열고 곱셈 출력이 `54`인지 확인합니다. 계산식은 `(4 + 5) × 6`입니다.
 
 ## 4. 파이프라인 실행 이후 각 항목 확인
 
@@ -91,8 +67,7 @@
     - Graph에서 Visualizations,  Events, ML Metadata 등의 정보들도 확인 가능 
 7. 각 컴포넌트의 `Graph` - `Input / Output` 클릭 후 정보 확인
     - 컴포넌트에 어떤 파라미터가 입력되었고 출력되었는지 알 수 있음
-    - Output에 대한 결과가 Artifacts로 저장되고 그 경로를 볼 수 있음
-    - 저장되는 경로는 Object Storage에 생성되어 있는 Bucket > artifacts 폴더 > 관련 네임스페이스 > Run의 Workflow name
+    - 산술 결과는 `Output Parameters`에서 확인합니다. 파일 아티팩트는 아래 5절 MNIST 실습에서 확인합니다.
 8. 각 컴포넌트의 `Graph` - `Detail` 클릭 후 정보 확인 
     - 내부적으로 수행된 Task에 대한 정보들을 확인할 수 있음
         - Task ID
@@ -112,15 +87,15 @@
 
 ### 2. Pipelines
 1. `Pipelines` 탭 클릭
-    - SDK를 활용하여 생성한 파이프라인과 Kubeflow UI 환경에서 생성한 파이프라인 각각을 확인할 수 있음
+    - UI에서 업로드한 파이프라인을 확인합니다. SDK로 직접 제출한 실행은 `Runs`에서 확인합니다.
 2. `second math_pipeline` 클릭
 3. `Graph` 선택 후 컴포넌트 및 컴포넌트 간 연결 확인
     - 각 컴포넌트들과 컴포넌트 간의 연결을 확인할 수 있음
-4. `YAML` 선택 후 Argo Workflows Yaml 형식의 파이프라인 정의 확인
-    - Argo Workflows YAML 형식으로 Kubeflow 파이프라인의 정의를 확인 할 수 있음
-        - **Note**: 해당 파일은 카카오클라우드의 Object Storage에 생성되어 있는 Bucket > pipeline 폴더에서도 확인 가능
+4. `YAML`에서 KFP v2 파이프라인 정의(`PipelineSpec`)를 확인합니다.
 
 ### 3. Artifacts
+
+5절의 MNIST 실행이 성공한 뒤 다음 항목을 확인합니다.
 1. `Artifacts` 탭 클릭
     - 각 Run에 의해서 얻을 수 있었던 결과물 Output 목록을 확인 가능
 2. `Pipeline / Workspace`에서 생성한 파이프라인 클릭
@@ -142,49 +117,16 @@
     - **Note**: 터미널에 아래 명령어를 입력하세요.
     #### **lab8-5-4**
     ```bash
-    wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/mnist-pipeline.ipynb
+    wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-handson-cpu/Kubeflow/src/ipynb/mnist-pipeline.ipynb
     ```
     - mnist-pipeline.ipynb 파일 생성 확인
-5. 필요한 라이브러리 import
-    - **Note**: 필요한 라이브러리를 import 하는 블록
-    - `mnist-pipeline.ipynb` 파일 더블 클릭
-    - 1번 스크립트 클릭 후 `RUN` 클릭
-6. Kubeflow Pipelines에 접속하기 위한 환경 변수 설정
-    - 아래 환경 변수들에 값들을 넣어주세요.
-        - KUBEFLOW_HOST : https://대시보드 접속한 로드밸런서의 Public IP/
-        - KUBEFLOW_USERNAME : 대시보드 접속 아이디(이메일) 입력
-        - KUBEFLOW_PASSWORD : 대시보드 접속 비밀번호 입력
-    - 2번 스크립트 클릭 후 RUN 클릭
-7. 파이프라인 컴포넌트 빌드 준비
-    - **Note**: 훈련 데이터를 저장할 디렉토리를 준비하는 블록
-    - `3`번 확인 후 `RUN` 클릭
-8. 데이터 수집 컴포넌트 빌드
-    - **Note**: 데이터를 수집 컴포넌트를 빌드하는 블록
-    - `3-1`번 확인 후 `RUN` 클릭
-9. 예측 모델 학습 컴포넌트
-    - **Note**: 예측 모델 학습 컴포넌트를 빌드하는 블록
-    - `3-2`번 확인 후 `RUN` 클릭
-10. 모델 검증 컴포넌트
-    - **Note**: 모델 검증 컴포넌트를 빌드하는 블록
-    - `3-3`번 확인 후 `RUN` 클릭
-11. 로드 및 생성
-    - **Note**: 컴포넌트를 로드 하고 생성하는 블록
-    - `4-1`번 확인 후 `RUN` 클릭
-12. 파이프라인 정의
-    - **Note**: 파이프라인을 정의하는 블록
-    - `4-2`번 확인 후 `RUN` 클릭
-13. 파이프라인 실행
-    - **Note**: 파이프라인을 실행하는 블록
-    - `4-3`번 확인 후 `RUN` 클릭
-    - 실험이 생성되고 실행되었다는 메세지 확인
-14. `Runs` 탭 > `mnist pytorch_pipeline run` 클릭
-15. mnistf 컴포넌트 확인
-    - `Graph` 선택
-    - `mnist` 컴포넌트 클릭
-    - `Input / Output` 선택 후 하단 내용 확인
-16. Train Pytorch Tabular Model 컴포넌트 확인 
-    - `Train Pytorch Tabular Model` 컴포넌트 클릭
-    - `Input / Output` 선택 후 하단 내용 확인
-17. Evaluate Pytorch Tabular Model 컴포넌트 확인
-    - `Evaluate Pytorch Tabular Model` 컴포넌트 클릭
-    - `Input / Output` 선택 후 하단 내용 확인
+5. `mnist-pipeline.ipynb`를 열고 첫 셀에서 라이브러리를 불러옵니다.
+6. **1~3번** 셀을 순서대로 실행해 데이터 다운로드, TensorFlow 학습, 평가 컴포넌트를 정의합니다.
+7. **4번** 셀을 실행해 세 단계를 연결합니다.
+8. 바로 다음 셀을 실행하고 2절과 같은 방법으로 대시보드 주소, 인증서 확인 방식, 이메일과 비밀번호를 입력합니다.
+9. `Experiments(KFP)` > `MNIST 심플`에서 `파이프라인_실행`을 열고 `Succeeded`를 확인합니다.
+10. `Graph`에서 각 단계를 클릭해 `Input / Output`과 `Logs`를 확인합니다.
+    - `download-mnist-if-needed`에서 MNIST 데이터셋 출력을 확인합니다.
+    - `train-mnist`에서 5 epoch 학습과 모델 출력을 확인합니다.
+    - `evaluate-mnist`에서 시험 정확도를 확인합니다. 캐시된 단계는 이전 실행의 로그를 확인하세요.
+11. 4절의 `Artifacts`에서 데이터셋과 모델 경로를 확인합니다. Object Storage 키를 학생이 별도로 입력할 필요는 없습니다.
