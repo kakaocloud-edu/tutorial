@@ -10,14 +10,14 @@ CPU Notebook에서 Tensorboard, 하이퍼파라미터 튜닝 등을 실습합니
 3. speed_check.ipynb 파일 다운로드
    #### **Lab5-1-3**
    ```bash
-   wget -O speed_check.ipynb "https://objectstorage.kr-central-2.kakaocloud.com/v1/32ac749f528f41958493b28d9387911c/kubeflow/speed_check_cpu.ipynb"
+   wget -O speed_check.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7b9f7bba038a3073d4c211a3/Kubeflow/src/ipynb/speed_check.ipynb
    ```
    - speed_check.ipynb 파일 생성 확인
 
 ## 2. 노트북 실행
 1. Notebooks 탭 > `cpu-notebook`의 `CONNECT` 클릭
 2. cpu-notebook의 speed_check.ipynb 파일 `RUN` 클릭
-   - **Note**: 첫 실행 시 tensorflow/CIFAR-10 데이터가 준비돼있지 않으면 자동으로 설치·다운로드(사내 Object Storage 기준)를 진행한 뒤 학습을 시작합니다.
+   - **Note**: 새 커널에서 전체 셀을 실행합니다. 첫 실행에는 TensorFlow 패키지와 CIFAR-10 다운로드가 필요합니다.
    - 진행 상황 확인
 3. 결과 값 확인
    - Training time 및 Test accuracy 확인
@@ -29,7 +29,7 @@ CPU Notebook에서 Tensorboard, 하이퍼파라미터 튜닝 등을 실습합니
 3. Tensorboard 설정 정보 작성
    - 이름 : `tensorboard`
    - Storage Type : `PVC` 클릭
-   - PVC name : `cpu-notebook-volume`
+   - PVC name : `cpu-notebook`의 홈 PVC 선택 (기본값 `cpu-notebook-workspace`)
    - Mount Path : `logs/fit/`
    - `CREATE` 클릭
 4. 생성된 TensorBoard의 `CONNECT` 클릭

@@ -27,7 +27,7 @@ Training Operator를 사용하여 병렬 학습 환경을 구축하고 PyTorchJo
 6. 실습을 위해 터미널에 아래 명령어를 입력하여 `fashionmnist_pytorch_parallel_train_with_tj.ipynb` 파일 다운
     #### **lab7-1-6**
     ```bash
-    wget -O fashionmnist_pytorch_parallel_train_with_tj.ipynb "https://objectstorage.kr-central-2.kakaocloud.com/v1/32ac749f528f41958493b28d9387911c/kubeflow/fashionmnist_pytorch_parallel_train_with_tj_cpu.ipynb"
+    wget -O fashionmnist_pytorch_parallel_train_with_tj.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7b9f7bba038a3073d4c211a3/Kubeflow/src/ipynb/fashionmnist_pytorch_parallel_train_with_tj_cpu.ipynb
     ```
     - `fashionmnist_pytorch_parallel_train_with_tj.ipynb` 파일 생성 확인
     - **Note**: CPU 전용으로 수정된 버전입니다 (`nccl`→`gloo`, `cuda`→`cpu`, `MAX_EPOCHS` 100→3, GPU 리소스 요청 제거)
@@ -41,7 +41,7 @@ Training Operator를 사용하여 병렬 학습 환경을 구축하고 PyTorchJo
 1. `TrainingClient`를 사용하여 트레이닝 Job을 생성
 2. `get_job_pod_names`를 통해 pod 목록 확인
 3. `get_job_logs`를 통해 특정 pod의 로그 확인
-4. `delete_pytorchjob`를 통해 pytorchjob 삭제
+4. 노트북 4절까지 실행하고 5절의 정리는 아래 실습 후 진행합니다.
    - **Note**: Traing Job을 삭제하면 뒷 부분 실습이 진행이 안되기 때문에 ‘K8s 내부 동작 확인’ 실습 후 삭제 진행합니다
 
 ## 4. K8s 내부 동작 확인
@@ -54,7 +54,7 @@ Training Operator를 사용하여 병렬 학습 환경을 구축하고 PyTorchJo
     ```bash
     !kubectl get pytorchjobs -n <본인 네임스페이스> -o yaml
     ```
-    - `pytorchReplicaSpecs` 하위에 각각 `Master` 1개, `Worker` 4개 확인
+    - `pytorchReplicaSpecs` 하위에 각각 `Master` 1개, `Worker` 2개 확인
         - `containers` 필드에 수행 학습 코드 확인 가능 (args 필드)
 
 2. 본인 네임스페이스에서 `parallel-train-pytorch-`로 시작하는 모든 파드를 확인
@@ -63,5 +63,5 @@ Training Operator를 사용하여 병렬 학습 환경을 구축하고 PyTorchJo
     !kubectl get po -n <본인 네임스페이스> | grep parallel-train-pytorch-
     ```
 
-3. delete_pytorchjob 를 통해 pytorchjob 삭제
+3. 노트북 5절 마지막 셀에서 `CONFIRM_CLEANUP = True`로 변경하고 해당 셀만 실행
     - 실행 결과 확인

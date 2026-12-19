@@ -2,6 +2,12 @@
 
 하이퍼파라미터 튜닝을 위해 트레이닝 이미지를 직접 빌드하고 컨테이너 레지스트리에 이미지를 푸시합니다. 이 과정을 통해 Katib Experiment를 생성하여 최적의 하이퍼파라미터를 찾는 방법을 자동화하는 실습을 진행합니다.
 
+**Docker를 사용할 수 없는 경우** 아래 명령을 `cpu-notebook` 터미널에서 실행하고, 노트북을 위에서부터 실행합니다. 1~3절을 건너뛰고 4절에서 출력된 `lab06-` 실험을 선택합니다. 결과 확인 후 마지막 셀만 `CONFIRM_CLEANUP = True`로 실행합니다.
+
+```bash
+wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7b9f7bba038a3073d4c211a3/Kubeflow/src/ipynb/lab06_katib_cpu.ipynb
+```
+
 ## 1. Kakaocloud 콘솔에서 Container Registry 생성
 **Note** : 카카오 클라우드 자동 로그아웃 된 경우, 조직이름 : kakaocloud-edu 입력 후 진행
 1. 카카오 클라우드 콘솔 > Container Pack > Container Registry > Repository
@@ -220,7 +226,7 @@
 
 ## 4. Experiment 결과 확인
 
-1. Kubeflow 대시보드 Experiment 목록 페이지에서 `mnist-hyperparameter-tuning` 이름 클릭
+1. Kubeflow 대시보드 Experiment 목록 페이지에서 `mnist-hyperparameter-tuning` 클릭 (CPU 노트북은 출력된 `lab06-` 실험 선택)
 
 2. OVERVIEW 탭 확인
    - OVERVIEW 탭 클릭
