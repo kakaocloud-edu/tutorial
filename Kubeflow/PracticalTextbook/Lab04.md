@@ -15,7 +15,7 @@
    - **Note** : Kubeflow 콘솔에서 진행하는 실습입니다.
 
 1. 본인 네임스페이스 선택 > 좌측 메뉴바의 `Notebooks` 탭 클릭
-2. `+ New Notebook` 클릭
+2. `cpu-notebook`이 있으면 필요할 때 `START`를 누른 뒤 3번으로 이동합니다. 처음이면 `+ New Notebook`을 클릭합니다.
    - 노트북 설정 정보
       - Name
          - Name : `cpu-notebook`
@@ -28,10 +28,10 @@
          - Requested memory in Gi : `8`
       - GPUs
          - Number of GPUs : `None`
-      - Workspace Volume, Data Volumes, Configurations : `모두 기본값 사용`
+      - Workspace Volume은 기본 10Gi를 확인합니다. Data Volumes와 Configurations는 기본값을 사용합니다.
+      - Affinity를 선택할 수 있으면 교육용 CPU 풀 `pool-worker`를 지정합니다.
    - `LAUNCH` 클릭
 3. Notebook이 실행되면 홈 디렉터리에 연결된 Workspace Volume의 PVC 이름을 기록합니다. 기본값은 `cpu-notebook-workspace`입니다.
-
 
 ## 3. 생성된 Notebook에 접속하여 namespace 내의 리소스들 확인
 - 3-1의 노트북을 실행하거나 3-2의 학생용 명령을 같은 Notebook 터미널에서 순서대로 실행하세요. 데모 항목은 강사가 별도로 진행합니다.
@@ -74,6 +74,7 @@
    kubectl get sa -n "$NS"
    ```
 2. 매핑된 바인딩 확인 (데모)
+   - 학생은 3-2-3으로 이동합니다. 일반 Notebook에서 2~3번 조회는 `Forbidden`이 발생할 수 있습니다.
    - 강사가 조회 권한이 있는 터미널에서 실습 네임스페이스의 RoleBinding 목록을 확인합니다.
    #### **lab4-3-4**
    ```bash

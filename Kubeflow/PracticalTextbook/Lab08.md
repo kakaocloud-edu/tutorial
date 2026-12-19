@@ -33,8 +33,8 @@
 1. cpu-notebook > `math_pipeline_latest.yaml` 우클릭 > `Download` 클릭
 2. `Pipelines` 탭 > `+ Upload pipeline` 클릭
 3. 파이프라인 생성
-    - `Create a new pipeline` 선택
-    - Pipeline name : `second math_pipeline`
+    - `Create a new pipeline`과 `Private` 선택
+    - Pipeline name은 `second math_pipeline`을 입력합니다. 같은 이름이 있으면 날짜나 회차를 붙이고 이하 단계에서도 그 이름의 Run을 사용합니다.
     - Pipeline description : `this is second math_pipeline`
     - `Upload a file` 선택 후 `Choose file` 클릭하여 다운받은 `math_pipeline_latest.yaml` 업로드
     - Create 클릭
@@ -68,22 +68,9 @@
 7. 각 컴포넌트의 `Graph` - `Input / Output` 클릭 후 정보 확인
     - 컴포넌트에 어떤 파라미터가 입력되었고 출력되었는지 알 수 있음
     - 산술 결과는 `Output Parameters`에서 확인합니다. 파일 아티팩트는 아래 5절 MNIST 실습에서 확인합니다.
-8. 각 컴포넌트의 `Graph` - `Detail` 클릭 후 정보 확인 
-    - 내부적으로 수행된 Task에 대한 정보들을 확인할 수 있음
-        - Task ID
-        - Task name
-        - Status
-        - Started at
-        - Finished at
-        - Duration
-9. 각 컴포넌트의 `Graph` - `Volumes` 정보 확인
-    - 마운트 된 볼륨 정보를 확인 가능
-10. 각 컴포넌트의 `Graph` - `Logs` 정보 확인
-    - 각 컴포넌트들의 로그들 확인 가능
-11. 각 컴포넌트의 `Graph` - `Pod` 정보 확인
-    - Run이 실제로 실행된 Pod YAML 정보 확인 가능
-12. `Config` 선택 후 정보 확인
-    - Run에 대한 세부 정보 확인 가능
+8. 노드의 `Task Details`에서 상태와 시작·종료 시각을 확인합니다.
+9. `Logs`에서 실행 로그를 확인합니다. `Content is not available yet`가 남으면 Run 완료 후 다시 엽니다.
+10. Run 상단의 `Detail`에서 실행 세부 정보를 확인합니다.
 
 ### 2. Pipelines
 1. `Pipelines` 탭 클릭
@@ -98,15 +85,15 @@
 5절의 MNIST 실행이 성공한 뒤 다음 항목을 확인합니다.
 1. `Artifacts` 탭 클릭
     - 각 Run에 의해서 얻을 수 있었던 결과물 Output 목록을 확인 가능
-2. `Pipeline / Workspace`에서 생성한 파이프라인 클릭
+2. 평가 노드 `Input/Output`에서 `dataset_in`과 `model_in`의 ID를 확인하고 `Artifacts`에서 같은 ID의 `dataset_out`과 `model_out` 이름을 클릭합니다.
 3. `Overview` 선택 후 정보 확인
     - 저장 경로와 속성 정보를 확인 가능
-4. `Linear Explorer` 선택 후 정보 확인
+4. `Lineage Explorer` 선택 후 정보 확인
     - 그래프 형태로 확인 가능
 
 ### 4. Executions
 
-1. `Executions` 탭 클릭 > `자세히 버튼` 클릭 후 정보 확인
+1. `Executions`에서 실행 이름과 상태를 확인합니다. 항목이 많으면 아래 `Rows per page`를 늘립니다.
     - Run 내에서 각 작업의 실행 단위 확인 가능(Add, Multiply)
 
 ## 5. 실제 머신러닝 워크플로우를 위한 파이프라인 실습
@@ -130,3 +117,16 @@
     - `train-mnist`에서 5 epoch 학습과 모델 출력을 확인합니다.
     - `evaluate-mnist`에서 시험 정확도를 확인합니다. 캐시된 단계는 이전 실행의 로그를 확인하세요.
 11. 4절의 `Artifacts`에서 데이터셋과 모델 경로를 확인합니다. Object Storage 키를 학생이 별도로 입력할 필요는 없습니다.
+
+**선택 실습** · `This step output is taken from cache.`는 이전 결과가 재사용됐다는 뜻입니다. 다운로드부터 새로 시연할 때만 기존 Run이 끝난 뒤 같은 커널에 아래 셀을 추가해 한 번 실행합니다. 이름이 같은 Run은 출력된 ID로 구분합니다.
+
+```python
+fresh_run = client.create_run_from_pipeline_func(
+    mnist_pipeline,
+    namespace=namespace,
+    experiment_name="MNIST 심플",
+    run_name="mnist-fresh-replay",
+    enable_caching=False,
+)
+print(fresh_run.run_id)
+```

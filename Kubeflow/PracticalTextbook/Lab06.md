@@ -2,7 +2,7 @@
 
 하이퍼파라미터 튜닝을 위해 트레이닝 이미지를 직접 빌드하고 컨테이너 레지스트리에 이미지를 푸시합니다. 이 과정을 통해 Katib Experiment를 생성하여 최적의 하이퍼파라미터를 찾는 방법을 자동화하는 실습을 진행합니다.
 
-**강사용 대안** · Notebook 터미널에서 `docker info`로 Docker 사용 여부를 확인합니다. Docker를 사용할 수 없으면 1~3절 대신 [CPU용 Katib 노트북](../src/ipynb/lab06_katib_cpu.ipynb)을 내려받아 위에서부터 실행합니다. 이미지 빌드와 비공개 레지스트리 연동은 생략하고, 공개 TensorFlow 이미지로 한 번에 한 Trial씩 최대 두 번 학습합니다. 4절에서는 노트북에 출력된 `lab06-`으로 시작하는 실험을 선택합니다.
+**공유 수업의 강사 데모** · `cpu-notebook` 터미널에서 `docker info`로 Docker 사용 여부를 확인합니다. Docker를 사용할 수 없으면 1~3절 대신 [CPU용 Katib 노트북](../src/ipynb/lab06_katib_cpu.ipynb)을 내려받아 위에서부터 실행합니다. 이미지 빌드와 비공개 레지스트리 연동은 생략하고, 공개 TensorFlow 이미지로 한 번에 한 Trial씩 최대 두 번 학습합니다. 4절에서는 노트북에 출력된 `lab06-`으로 시작하는 실험을 선택합니다.
 
 ```bash
 wget -O lab06_katib_cpu.ipynb "https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-handson-cpu/Kubeflow/src/ipynb/lab06_katib_cpu.ipynb"
@@ -89,8 +89,6 @@ wget -O lab06_katib_cpu.ipynb "https://raw.githubusercontent.com/kakaocloud-edu/
    wget -O hpt/docker/mnist_train.py https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-handson-cpu/Kubeflow/HyperParam/mnist_train.py
    ```
 
-
-
 3. 빌드 소스 코드 확인
    #### **lab6-2-6**
 
@@ -105,8 +103,6 @@ wget -O lab06_katib_cpu.ipynb "https://raw.githubusercontent.com/kakaocloud-edu/
    # mnist_train.py 스크립트 출력
    cat hpt/docker/mnist_train.py 
    ```
-
-
 
 4. 도커 커멘드를 통한 이미지 빌드
 
@@ -159,7 +155,6 @@ wget -O lab06_katib_cpu.ipynb "https://raw.githubusercontent.com/kakaocloud-edu/
    ```bash
    docker push ${PROJECT_NAME}.kr-central-2.kcr.dev/kakao-registry/hyperparam:1.0
    ```
-
 
 ### 2.3. 카카오 클라우드 콘솔에서 빌드 이미지 확인 (약 5분 소요)
 
@@ -226,7 +221,7 @@ wget -O lab06_katib_cpu.ipynb "https://raw.githubusercontent.com/kakaocloud-edu/
 
 ## 4. Experiment 결과 확인
 
-1. Kubeflow 대시보드 Experiment 목록 페이지에서 `mnist-hyperparameter-tuning` 이름 클릭
+1. `Katib Experiments`에서 CPU 대안은 노트북에 출력된 `lab06-…`, 직접 빌드한 실험은 `mnist-hyperparameter-tuning`을 선택합니다.
 
 2. OVERVIEW 탭 확인
    - OVERVIEW 탭 클릭
@@ -280,3 +275,5 @@ wget -O lab06_katib_cpu.ipynb "https://raw.githubusercontent.com/kakaocloud-edu/
    ```
    kubectl get po -n "$NS"
    ```
+
+**CPU 대안 정리** · 완료된 Trial의 학습 Job과 Pod는 이미 정리됐을 수 있습니다. 최적 Trial과 accuracy를 기록한 다음 같은 커널에서 6절 마지막 셀만 `CONFIRM_CLEANUP = True`로 실행합니다. `정리 완료`를 확인하고 다시 `False`로 저장합니다.
