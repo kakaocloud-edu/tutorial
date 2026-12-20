@@ -30,20 +30,20 @@
 ## 2. 노트북에서 모델 학습 및 서빙 API 생성 파이프라인 만들기
 1. Notebooks 탭 > `cpu-notebook`의 `CONNECT` 버튼 클릭
 2. Other 중 Terminal 클릭
-3. `fmnist-kserve.ipynb` 파일 다운로드
+3. `fmnist-kserve_v4_cpu.ipynb` 파일 다운로드
     - 아래 명령어 입력
-    #### **lab2-3-2**
+    #### **lab9-2-3**
     ```bash
-    wget -O fmnist-kserve.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7b9f7bba038a3073d4c211a3/Kubeflow/src/ipynb/fmnist-kserve_v4_cpu.ipynb
+    wget -O fmnist-kserve_v4_cpu.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/fmnist-kserve_v4_cpu.ipynb
     ```
-    - `fmnist-kserve.ipynb` 파일 생성 확인
-4. `fmnist-kserve.ipynb`를 열고 1절에서 네임스페이스와 PVC 확인
+    - `fmnist-kserve_v4_cpu.ipynb` 파일 생성 확인
+4. `fmnist-kserve_v4_cpu.ipynb`를 열고 1절에서 네임스페이스와 PVC 확인
 5. 노트북 2절에서 `EXECUTION = "kfp"`를 유지합니다. 자동 선택이 안 되면 `STORAGE_CLASS_OVERRIDE`에 File Storage 클래스 이름을 입력합니다.
-6. 3절에서 이미지를 확인하고 4~5절에서 학습, MAR 패키징, KServe 배포 컴포넌트와 파이프라인을 정의합니다.
-7. 6절의 셀을 순서대로 실행해 컴파일, 전용 PVC 생성, 파이프라인 제출과 Ready 상태를 확인합니다. 로그인 안내가 나오면 Lab 08과 같이 입력합니다.
+6. 3절에서 이미지를 확인하고 4~5절에서 학습, MAR 패키징, KServe 배포 컴포넌트를 정의합니다.
+7. 6-1~6-4에서 파이프라인을 연결하고 컴파일한 뒤 접속 정보를 확인합니다. 6-5에서 PVC를 만들고 6-6에서 한 번만 제출합니다. 상태는 6-7에서 조회합니다. 기본 KFP 모드에서는 6-8을 건너뜁니다.
 
 ## 3. 모델 서빙 API 테스트
-1. 노트북 7절에서 이미지 한 장으로 내부 API를 호출하고 HTTP 200과 클래스별 확률을 확인합니다.
+1. 7-1에서 사진을 선택하고 7-2~7-5에서 PNG 변환, 내부 API 호출, HTTP 200, 예측과 확률 그래프를 확인합니다. 다른 사진은 7절만 다시 실행하세요.
 
 ## 4. K8s 측면 분석
 1. 노트북 8절의 조회 셀에서 InferenceService와 서빙 Pod, 전용 PVC 상태를 확인합니다.

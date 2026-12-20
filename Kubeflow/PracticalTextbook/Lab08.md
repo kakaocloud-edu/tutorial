@@ -5,16 +5,16 @@
 1. Notebooks 탭 > `cpu-notebook`의 `CONNECT` 버튼 클릭
 2. 좌측 상단의 `+` 클릭
 3. Other 중 `Terminal` 클릭
-4. `simple_pipeline.ipynb` 파일 다운
+4. `simple_pipeline_v2.ipynb` 파일 다운
     - 터미널에 아래 명령어 입력
-    #### **lab9-1-4**
+    #### **lab8-1-4**
     ```bash
-    wget -O simple_pipeline.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/simple_pipeline_v2.ipynb
+    wget -O simple_pipeline_v2.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/simple_pipeline_v2.ipynb
     ```
-    - `simple_pipeline.ipynb` 파일 생성 확인
+    - `simple_pipeline_v2.ipynb` 파일 생성 확인
 5. 필요한 라이브러리 import 
-    - `simple_pipeline.ipynb` 파일 더블 클릭
-    - 노트북 0~3절의 코드 셀을 위에서부터 실행해 컴포넌트와 파이프라인을 정의하고 컴파일합니다.
+    - `simple_pipeline_v2.ipynb` 파일 더블 클릭
+    - 노트북 0~3절에서 1-1 덧셈과 1-2 곱셈을 한 셀씩 정의하고 파이프라인을 컴파일합니다.
     - 생성된 `math_pipeline_latest.yaml` 확인
 6. 생성된 math_pipeline_latest.yaml 파일 내용 확인하기
     - 생성된 math_pipeline_latest.yaml 더블 클릭
@@ -22,8 +22,8 @@
 ## 2. SDK를 통한 파이프라인 실행
 1. SDK를 통해 파이프라인을 실행
     - **Note**: SDK를 통해 파이프라인을 실행하는 블록
-    - 노트북 4절을 실행한 뒤 대시보드 주소(`https://호스트`), 인증서 확인 방식(기본 Enter, 강사가 확인한 자체 서명 인증서만 `SELF`), 이메일, 비밀번호를 순서대로 입력합니다.
-    - 파이프라인이 생성되고 실행됨을 확인 
+    - 노트북 4-1, 4-2를 차례로 실행하며 대시보드 주소(`https://호스트`), 인증서 확인 방식(기본 Enter, 강사가 확인한 자체 서명 인증서만 `SELF`), 이메일, 비밀번호를 순서대로 입력합니다. 4-3을 한 번만 실행하고 Run ID를 확인합니다.
+    - SDK 입력 (10 + 20) × 5의 결과가 150인지 확인합니다.
 2. `Experiments(KFP)` 탭 > 생성된 `Simple Math Test` experiment 확인
 3. Runs 탭 > 생성된 `run-a10-b20-c5` 클릭
 4. `Add` 컴포넌트 클릭 후 내용 확인 
@@ -52,7 +52,7 @@
         - a : `4`
         - b : `5`
         - c : `6` 
-    - `Start` 클릭
+    - `Start` 클릭 후 UI 입력 (4 + 5) × 6의 결과가 54인지 확인합니다.
 8. `Experiments(KFP)` 탭 > `Simple Math Test` 클릭
 9. 실행되었던 Run 항목들 확인
     - Run의 이름, 상태, Duration, 버전 확인
@@ -97,9 +97,7 @@
 2. `second math_pipeline` 클릭
 3. `Graph` 선택 후 컴포넌트 및 컴포넌트 간 연결 확인
     - 각 컴포넌트들과 컴포넌트 간의 연결을 확인할 수 있음
-4. `YAML` 선택 후 Argo Workflows Yaml 형식의 파이프라인 정의 확인
-    - Argo Workflows YAML 형식으로 Kubeflow 파이프라인의 정의를 확인 할 수 있음
-        - **Note**: 해당 파일은 카카오클라우드의 Object Storage에 생성되어 있는 Bucket > pipeline 폴더에서도 확인 가능
+4. `YAML`에서 KFP v2 IR YAML의 `components`와 `root.dag.tasks`를 확인합니다.
 
 ### 3. Artifacts
 1. `Artifacts` 탭 클릭
@@ -130,5 +128,5 @@
     - **Note**: 필요한 라이브러리를 import 하는 블록
     - `mnist-pipeline.ipynb` 파일 더블 클릭
     - 위에서부터 데이터 다운로드, 학습, 평가, 파이프라인 정의 셀까지 순서대로 실행
-6. 마지막 실행 셀에서 2절과 같은 방식으로 로그인
+6. 5-1, 5-2에서 접속 대상 확인과 로그인을 마치고 5-3을 한 번만 실행해 Run ID 확인
 7. `Experiments (KFP)` > `MNIST 심플` > `파이프라인_실행`에서 다운로드, 학습, 평가 노드의 상태와 Input / Output 확인

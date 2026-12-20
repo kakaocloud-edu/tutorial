@@ -2,10 +2,10 @@
 
 하이퍼파라미터 튜닝을 위해 트레이닝 이미지를 직접 빌드하고 컨테이너 레지스트리에 이미지를 푸시합니다. 이 과정을 통해 Katib Experiment를 생성하여 최적의 하이퍼파라미터를 찾는 방법을 자동화하는 실습을 진행합니다.
 
-**Docker를 사용할 수 없는 경우** 아래 명령을 `cpu-notebook` 터미널에서 실행하고, 노트북을 위에서부터 실행합니다. 1~3절을 건너뛰고 4절에서 출력된 `lab06-` 실험을 선택합니다. 결과 확인 후 마지막 셀만 `CONFIRM_CLEANUP = True`로 실행합니다.
+**Docker를 사용할 수 없는 경우** 아래 명령을 `cpu-notebook` 터미널에서 실행하고, `lab06_katib_cpu.ipynb`의 1~5절을 한 셀씩 실행합니다. 3절에서 최대 Trial 2개와 동시 실행 1개를 확인하고, 4절에서 코드를 등록한 뒤 실험을 제출합니다. 교재 1~3절은 건너뛰고 교재 4절에서 `lab06-`로 시작하는 본인 실험을 찾습니다. 교재 5절의 상태 조회까지 마친 뒤 노트북 6절에서만 `CONFIRM_CLEANUP = True`로 정리합니다.
 
 ```bash
-wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7b9f7bba038a3073d4c211a3/Kubeflow/src/ipynb/lab06_katib_cpu.ipynb
+wget -O lab06_katib_cpu.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/lab06_katib_cpu.ipynb
 ```
 
 ## 1. Kakaocloud 콘솔에서 Container Registry 생성
@@ -82,13 +82,13 @@ wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7
    #### **lab6-2-4**
 
    ```bash
-   wget -O hpt/docker/Dockerfile https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/HyperParam/Dockerfile 
+   wget -O hpt/docker/Dockerfile https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/HyperParam/Dockerfile
    ```
 
    #### **lab6-2-5**
 
    ```bash
-   wget -O hpt/docker/mnist_train.py https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/HyperParam/mnist_train.py
+   wget -O hpt/docker/mnist_train.py https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/HyperParam/mnist_train.py
    ```
 
 
@@ -202,7 +202,7 @@ wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7
    #### **lab6-3-3**
 
    ```bash
-   wget -O hpt/Experiment.template.yaml https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/HyperParam/Experiment.template.yaml
+   wget -O hpt/Experiment.template.yaml https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/HyperParam/Experiment.template.yaml
    ```
 
 4. 다운로드된 yaml 스크립트 수정
@@ -246,7 +246,7 @@ wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7
    #### **lab6-6-3-4**
 
    ```
-   kubectl get Experiment -n kbm-u-kubeflow-tutorial
+   kubectl get Experiment
    ```
 
 2. Katib `Suggestion` 조회
@@ -254,7 +254,7 @@ wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7
    #### **lab6-6-3-5**
 
    ```
-   kubectl get Suggestion -n kbm-u-kubeflow-tutorial
+   kubectl get Suggestion
    ```
 
 3. Katib `Suggestion` 이하 `Trial` 조회
@@ -264,19 +264,19 @@ wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/dd8927b33bd7793a7
    - 현재 네임스페이스에서 실행 중인 Trial 목록 확인
    - **Note**: Trial - 제안된 하이퍼파라미터 설정에 따라 생성된 실험 실행 단위
    ```
-   kubectl get trials -n kbm-u-kubeflow-tutorial
+   kubectl get trials
    ```
    
    #### **lab6-6-3-7**
    - 현재 네임스페이스에서 실행 중인 Job 목록 확인
    - **Note**: Job - 각 Trial에서 수행되는 작업으로, 실제 모델 학습 등의 작업 처리
    ```
-   kubectl get job -n kbm-u-kubeflow-tutorial
+   kubectl get job
    ```
 
    #### **lab6-6-3-8**
    - 현재 네임스페이스에서 실행 중인 Pod 목록 확인
    - **Note**: Pod - Job에 의해 생성된 컨테이너 단위로, 실제 컴퓨팅 리소스를 사용하여 작업 수행
    ```
-   kubectl get po -n kbm-u-kubeflow-tutorial
+   kubectl get po
    ```
