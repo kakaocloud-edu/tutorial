@@ -77,7 +77,7 @@ Kubeflow 실습을 위한 프로젝트 기본 환경 실습을 진행합니다. 
     - 기본 설정
         - 클러스터 이름: `kakao-k8s-cluster`
         - 클러스터 설명(선택): 빈칸
-        - Kubernetes 버전 : `1.31`
+        - Kubernetes 버전 : `1.35`
     - 클러스터 Network 설정
         - VPC : `vpc_1`
         - Subnet : `Public Subnet 2개 선택`
