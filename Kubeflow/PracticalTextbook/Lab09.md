@@ -34,7 +34,7 @@
     - 아래 명령어 입력
     #### **lab9-2-3**
     ```bash
-    wget -O fmnist-kserve_v4_cpu.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/fmnist-kserve_v4_cpu.ipynb
+    wget -O fmnist-kserve_v4_cpu.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/fmnist-kserve_v4_cpu.ipynb
     ```
     - `fmnist-kserve_v4_cpu.ipynb` 파일 생성 확인
 4. `fmnist-kserve_v4_cpu.ipynb`를 열고 1절에서 네임스페이스와 PVC 확인

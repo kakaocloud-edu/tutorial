@@ -42,7 +42,7 @@
 3. kubectl.ipynb 파일 다운로드
    #### **Lab4-3-1a**
    ```bash
-   wget -O kubectl.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/kubectl.ipynb
+   wget -O kubectl.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/kubectl.ipynb
    ```
    - `kubectl.ipynb`를 열고 Shift + Enter로 한 셀씩 실행합니다. 7~8단계의 홈 PVC 이름을 Lab 05에서 사용합니다.
 

@@ -9,7 +9,7 @@
     - 터미널에 아래 명령어 입력
     #### **lab8-1-4**
     ```bash
-    wget -O simple_pipeline_v2.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/simple_pipeline_v2.ipynb
+    wget -O simple_pipeline_v2.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/simple_pipeline_v2.ipynb
     ```
     - `simple_pipeline_v2.ipynb` 파일 생성 확인
 5. 필요한 라이브러리 import 
@@ -121,7 +121,7 @@
     - **Note**: 터미널에 아래 명령어를 입력하세요.
     #### **lab8-5-4**
     ```bash
-    wget -O mnist-pipeline.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/mnist-pipeline.ipynb
+    wget -O mnist-pipeline.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/mnist-pipeline.ipynb
     ```
     - mnist-pipeline.ipynb 파일 생성 확인
 5. 필요한 라이브러리 import

@@ -5,7 +5,7 @@
 **Docker를 사용할 수 없는 경우** 아래 명령을 `cpu-notebook` 터미널에서 실행하고, `lab06_katib_cpu.ipynb`의 1~5절을 한 셀씩 실행합니다. 3절에서 최대 Trial 2개와 동시 실행 1개를 확인하고, 4절에서 코드를 등록한 뒤 실험을 제출합니다. 교재 1~3절은 건너뛰고 교재 4절에서 `lab06-`로 시작하는 본인 실험을 찾습니다. 교재 5절의 상태 조회까지 마친 뒤 노트북 6절에서만 `CONFIRM_CLEANUP = True`로 정리합니다.
 
 ```bash
-wget -O lab06_katib_cpu.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/lab06_katib_cpu.ipynb
+wget -O lab06_katib_cpu.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/lab06_katib_cpu.ipynb
 ```
 
 ## 1. Kakaocloud 콘솔에서 Container Registry 생성
@@ -82,13 +82,13 @@ wget -O lab06_katib_cpu.ipynb https://raw.githubusercontent.com/kakaocloud-edu/t
    #### **lab6-2-4**
 
    ```bash
-   wget -O hpt/docker/Dockerfile https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/HyperParam/Dockerfile
+   wget -O hpt/docker/Dockerfile https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/HyperParam/Dockerfile
    ```
 
    #### **lab6-2-5**
 
    ```bash
-   wget -O hpt/docker/mnist_train.py https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/HyperParam/mnist_train.py
+   wget -O hpt/docker/mnist_train.py https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/HyperParam/mnist_train.py
    ```
 
 
@@ -202,7 +202,7 @@ wget -O lab06_katib_cpu.ipynb https://raw.githubusercontent.com/kakaocloud-edu/t
    #### **lab6-3-3**
 
    ```bash
-   wget -O hpt/Experiment.template.yaml https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/HyperParam/Experiment.template.yaml
+   wget -O hpt/Experiment.template.yaml https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/HyperParam/Experiment.template.yaml
    ```
 
 4. 다운로드된 yaml 스크립트 수정

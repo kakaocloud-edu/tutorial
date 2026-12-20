@@ -10,7 +10,7 @@ CPU Notebook에서 CIFAR-10 이미지 분류 모델을 학습하고 예측 결�
 3. speed_check.ipynb 파일 다운로드
    #### **Lab5-1-3**
    ```bash
-   wget -O speed_check.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/speed_check.ipynb
+   wget -O speed_check.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/speed_check.ipynb
    ```
    - speed_check.ipynb 파일 생성 확인
 

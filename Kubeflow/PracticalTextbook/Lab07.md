@@ -30,7 +30,7 @@ Training Operator를 사용하여 병렬 학습 환경을 구축하고 PyTorchJo
     wget -O fashionmnist_pytorch_parallel_train_with_tj.ipynb https://objectstorage.kr-central-2.kakaocloud.com/v1/4e2300eecdb740cda1c10041b204b3f3/kbm-files/guide_docs/hands_on/fashion-mnist-parallel-train/fashionmnist_pytorch_parallel_train_with_tj.ipynb
     ```
     - `fashionmnist_pytorch_parallel_train_with_tj.ipynb` 파일 생성 확인
-    - 아래 3~4절의 셀 번호와 변수명은 [단계별 CPU 실습본](https://raw.githubusercontent.com/kakaocloud-edu/tutorial/kubeflow-minimal/Kubeflow/src/ipynb/fashionmnist_pytorch_parallel_train_with_tj_cpu.ipynb) 기준입니다. 내려받은 파일의 구성이 다르면 CPU 실습본을 열어 진행하세요.
+    - 아래 3~4절의 셀 번호와 변수명은 [단계별 CPU 실습본](https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/fashionmnist_pytorch_parallel_train_with_tj_cpu.ipynb) 기준입니다. 내려받은 파일의 구성이 다르면 CPU 실습본을 열어 진행하세요.
 
 ## 2. 모델 학습 코드 살펴보기 
 1. 우측 화면 영역에 실습 내용 확인
