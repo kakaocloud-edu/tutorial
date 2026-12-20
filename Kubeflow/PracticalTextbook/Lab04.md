@@ -14,7 +14,7 @@
 ## 2. CPU 기반 Notebook 생성 (약 3분 소요)
    - **Note** : Kubeflow 콘솔에서 진행하는 실습입니다.
 
-1. kbm-u-kubeflow-tutorial 네임스페이스 선택 > 좌측 메뉴바의 `Notebooks` 탭 클릭 
+1. 본인 네임스페이스 선택 > 좌측 메뉴바의 `Notebooks` 탭 클릭 (아래 `kbm-u-kubeflow-tutorial`은 본인 값으로 변경)
 2. `+ New Notebook` 클릭
    - 노트북 설정 정보
       - Name
@@ -34,17 +34,17 @@
 
 
 ## 3. 생성된 Notebook에 접속하여 namespace 내의 리소스들 확인
-- 아래 방법 중 3-1이나 3-2로 진행
+- 학생은 3-1의 노트북에서 1~8단계를 진행합니다. 3-2는 터미널로 다시 확인하는 참고 절차이며 RoleBinding 조회는 강사만 시연합니다.
 
 ### 3-1. 각 노트북에 .ipynb 파일 업로드
 1. Notebooks 탭 > `cpu-notebook`의 `CONNECT` 클릭
 2. Other 중 `Terminal` 클릭
 3. kubectl.ipynb 파일 다운로드
-   #### **Lab5-2-5**
+   #### **Lab4-3-1a**
    ```bash
-   wget https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/kubectl.ipynb
+   wget -O kubectl.ipynb https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/kubectl.ipynb
    ```
-   - kubectl.ipynb 파일 생성 확인 및 더블 클릭 후 내부 코드 실행
+   - `kubectl.ipynb`를 열고 Shift + Enter로 한 셀씩 실행합니다. 7~8단계의 홈 PVC 이름을 Lab 05에서 사용합니다.
 
 ### 3-2-1. cpu-notebook과 관련된 k8s 리소스 확인하기
 1. Notebooks 탭 > `cpu-notebook`의 `CONNECT` 클릭
@@ -54,7 +54,7 @@
    - **Note**: 위에서 생성한 Notebook(`cpu-notebook`)에서 입력
    #### **lab4-3-1**
    ```bash
-   kubectl get all
+   kubectl get pods,svc,sts,pvc
    ```
 
    - `cpu-notebook`에 대한 Kubernetes StatefulSet 리소스를 YAML 형식으로 출력
@@ -92,5 +92,5 @@
    - **Note**: 위에서 생성한 Notebook(`cpu-notebook`)에서 입력
    #### **lab4-3-6**
    ```bash
-   kubectl get pvc -n kbm-u-kubeflow-tutorial
+   kubectl get pvc
    ```

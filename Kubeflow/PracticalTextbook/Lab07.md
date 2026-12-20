@@ -27,10 +27,10 @@ Training Operator를 사용하여 병렬 학습 환경을 구축하고 PyTorchJo
 6. 실습을 위해 터미널에 아래 명령어를 입력하여 `fashionmnist_pytorch_parallel_train_with_tj.ipynb` 파일 다운
     #### **lab7-1-6**
     ```bash
-    wget -O fashionmnist_pytorch_parallel_train_with_tj.ipynb "https://objectstorage.kr-central-2.kakaocloud.com/v1/32ac749f528f41958493b28d9387911c/kubeflow/fashionmnist_pytorch_parallel_train_with_tj_cpu.ipynb"
+    wget -O fashionmnist_pytorch_parallel_train_with_tj.ipynb https://objectstorage.kr-central-2.kakaocloud.com/v1/4e2300eecdb740cda1c10041b204b3f3/kbm-files/guide_docs/hands_on/fashion-mnist-parallel-train/fashionmnist_pytorch_parallel_train_with_tj.ipynb
     ```
     - `fashionmnist_pytorch_parallel_train_with_tj.ipynb` 파일 생성 확인
-    - **Note**: CPU 전용으로 수정된 버전입니다 (`nccl`→`gloo`, `cuda`→`cpu`, `MAX_EPOCHS` 100→3, GPU 리소스 요청 제거)
+    - 아래 3~4절의 셀 번호와 변수명은 [단계별 CPU 실습본](https://raw.githubusercontent.com/kakaocloud-edu/tutorial/main/Kubeflow/src/ipynb/fashionmnist_pytorch_parallel_train_with_tj_cpu.ipynb) 기준입니다. 내려받은 파일의 구성이 다르면 CPU 실습본을 열어 진행하세요.
 
 ## 2. 모델 학습 코드 살펴보기 
 1. 우측 화면 영역에 실습 내용 확인
@@ -38,30 +38,27 @@ Training Operator를 사용하여 병렬 학습 환경을 구축하고 PyTorchJo
     - `load_train_dataset_model_and_opt()`
     
 ## 3. 노트북 코드 결과 확인 
-1. `TrainingClient`를 사용하여 트레이닝 Job을 생성
-2. `get_job_pod_names`를 통해 pod 목록 확인
-3. `get_job_logs`를 통해 특정 pod의 로그 확인
-4. `delete_pytorchjob`를 통해 pytorchjob 삭제
+1. 1~2절에서 프로세스 수와 학습 코드를 확인합니다. 3-1~3-3에서 Job 명세와 제출 방법을 확인하고 3-4에서 한 번만 제출합니다.
+2. 4-1에서 현재 Job의 Pod 배치를 확인하고, 4-2에서 완료를 기다리며 로그를 수집합니다.
+3. 4-3~4-5에서 rank별 학습 완료 여부와 Master의 시험 정확도, 실제 Pod 수를 확인합니다.
+4. 노트북 4절까지 실행하고 5절의 정리는 아래 실습 후 진행합니다.
    - **Note**: Traing Job을 삭제하면 뒷 부분 실습이 진행이 안되기 때문에 ‘K8s 내부 동작 확인’ 실습 후 삭제 진행합니다
 
 ## 4. K8s 내부 동작 확인
-   - **Note**: 아래 명령어는 노트북 셀에 `!`를 붙여서 입력합니다(터미널이 아닌 노트북 코드 셀). `-n` 뒤 네임스페이스는 본인 것으로 바꿔서 입력하세요 — 예시로 쓰인 `kbm-u-kubeflow-tutorial`은 다른 계정 네임스페이스라 그대로 치면 권한(Forbidden) 에러가 납니다. 본인 네임스페이스는 노트북 셀에 아래처럼 입력하면 확인 가능합니다.
-   ```bash
-   !kubectl config view --minify -o jsonpath='{..namespace}'
-   ```
+   - 4-5 다음에 코드 셀을 추가하고 한 명령씩 실행합니다. 같은 커널의 `NAMESPACE`, `JOB_NAME`, `SELECTOR` 값을 그대로 사용합니다.
 1. 앞에서 쓰던 노트북 하단(코드 셀)에 명령어 입력해서 PytorchJob 내용 확인
     #### **lab7-4-1**
     ```bash
-    !kubectl get pytorchjobs -n <본인 네임스페이스> -o yaml
+    !kubectl get pytorchjobs {JOB_NAME} -n {NAMESPACE} -o yaml
     ```
-    - `pytorchReplicaSpecs` 하위에 각각 `Master` 1개, `Worker` 4개 확인
+    - `pytorchReplicaSpecs` 하위에 각각 `Master` 1개, `Worker` 2개 확인
         - `containers` 필드에 수행 학습 코드 확인 가능 (args 필드)
 
-2. 본인 네임스페이스에서 `parallel-train-pytorch-`로 시작하는 모든 파드를 확인
+2. 현재 Job에 속한 파드를 확인
     #### **lab7-4-2**
     ```bash
-    !kubectl get po -n <본인 네임스페이스> | grep parallel-train-pytorch-
+    !kubectl get po -n {NAMESPACE} -l {SELECTOR}
     ```
 
-3. delete_pytorchjob 를 통해 pytorchjob 삭제
+3. 노트북 5절 마지막 셀에서 `CONFIRM_CLEANUP = True`로 변경하고 해당 셀만 실행
     - 실행 결과 확인
